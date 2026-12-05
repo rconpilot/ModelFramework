@@ -2,7 +2,7 @@
 
 All notable changes to ModelFramework are documented here.
 
-## [1.1.0] - 2026-11-07
+## [1.1.0] - 2026-12-05
 
 ### Added
 - Smart Dual-Engine Rendering: ModelEngine and BetterModel are shown
@@ -19,6 +19,22 @@ All notable changes to ModelFramework are documented here.
 ### Fixed
 - Entity despawning on chunk unload: added a `ChunkListener` with a chunk
   index so placed models respawn correctly when their chunk reloads.
+- ItemsAdder provider called `CustomStack.isItem(ItemStack)`, a method that
+  does not exist in the ItemsAdder API — the code could not compile. Item
+  identity is now checked with `CustomStack.byItemStack()` +
+  `matchNamespacedID()`.
+- Java requirement corrected to 25+: BetterModel 3.3.0+ ships Java 25
+  bytecode, so the plugin cannot build or run on Java 21 despite the
+  previous README/pom saying so (pom `java.version` and `release`
+  21 → 25).
+- Dual-engine visibility rewritten for ModelEngine R4.2.0 (pom R4.0.4 →
+  R4.2.0): R4.0.4 has no per-player visibility API at all, so the
+  original `setGlobalVisibility`/`addPlayer`/`removePlayer` calls could
+  never compile. The hook now uses R4.2.0's per-viewer visibility
+  (`BaseEntity.setVisibility(player, CancelType.SHOW/HIDE)`), which is
+  exactly the API that version added. Note: ModelEngine is a paid
+  plugin, so the ModelEngine path is compile-verified only — the
+  BetterModel path is the one verified live on a test server.
 
 ## [1.0.0] - 2026-08-08
 
