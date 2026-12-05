@@ -6,6 +6,17 @@ import org.bukkit.entity.Player;
 
 public class ItemsAdderProvider implements ItemProvider {
 
+    /**
+     * The ItemsAdder API has no CustomStack.isItem(ItemStack) method, so
+     * identity is checked the supported way: resolve the item back to its
+     * CustomStack and compare namespaced IDs.
+     */
+    private static boolean isCustomItem(CustomStack customStack, ItemStack item) {
+        if (item == null) return false;
+        CustomStack other = CustomStack.byItemStack(item);
+        return other != null && customStack.matchNamespacedID(other);
+    }
+
     @Override
     public boolean hasItem(Player player, String itemId) {
         if (itemId == null || itemId.isEmpty()) return true;
@@ -13,7 +24,7 @@ public class ItemsAdderProvider implements ItemProvider {
         if (customStack == null) return false;
 
         for (ItemStack item : player.getInventory().getContents()) {
-            if (item != null && customStack.isItem(item)) {
+            if (isCustomItem(customStack, item)) {
                 return true;
             }
         }
@@ -29,7 +40,7 @@ public class ItemsAdderProvider implements ItemProvider {
         ItemStack main = player.getInventory().getItemInMainHand();
         ItemStack off = player.getInventory().getItemInOffHand();
 
-        return customStack.isItem(main) || customStack.isItem(off);
+        return isCustomItem(customStack, main) || isCustomItem(customStack, off);
     }
 
     @Override
@@ -48,7 +59,7 @@ public class ItemsAdderProvider implements ItemProvider {
 
         for (int i = 0; i < player.getInventory().getSize(); i++) {
             ItemStack item = player.getInventory().getItem(i);
-            if (item != null && customStack.isItem(item)) {
+            if (isCustomItem(customStack, item)) {
                 int toTake = Math.min(amount, item.getAmount());
                 item.setAmount(item.getAmount() - toTake);
                 amount -= toTake;
@@ -64,7 +75,7 @@ public class ItemsAdderProvider implements ItemProvider {
         if (customStack == null) return;
 
         ItemStack main = player.getInventory().getItemInMainHand();
-        if (customStack.isItem(main)) {
+        if (isCustomItem(customStack, main)) {
             int toTake = Math.min(amount, main.getAmount());
             main.setAmount(main.getAmount() - toTake);
             amount -= toTake;
@@ -72,7 +83,7 @@ public class ItemsAdderProvider implements ItemProvider {
         }
 
         ItemStack off = player.getInventory().getItemInOffHand();
-        if (customStack.isItem(off)) {
+        if (isCustomItem(customStack, off)) {
             int toTake = Math.min(amount, off.getAmount());
             off.setAmount(off.getAmount() - toTake);
         }
