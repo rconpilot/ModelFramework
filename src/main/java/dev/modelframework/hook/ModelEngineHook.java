@@ -3,6 +3,7 @@ package dev.modelframework.hook;
 import com.ticxo.modelengine.api.ModelEngineAPI;
 import com.ticxo.modelengine.api.model.ActiveModel;
 import com.ticxo.modelengine.api.model.ModeledEntity;
+import com.ticxo.modelengine.api.nms.network.CancelType;
 import dev.modelframework.ModelFramework;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -22,7 +23,10 @@ public class ModelEngineHook {
         ModeledEntity modeledEntity = ModelEngineAPI.createModeledEntity(entity);
         modeledEntity.addModel(activeModel, true);
         modeledEntity.setBaseEntityVisible(false);
-        modeledEntity.setGlobalVisibility(false);
+        // Hidden from everyone until updateVisibility() reveals it to
+        // old clients only (ModelEngine R4.2.0+ per-viewer visibility;
+        // R4.0.4 had no per-player API at all).
+        modeledEntity.getBase().setVisible(false);
 
         for (Player p : org.bukkit.Bukkit.getOnlinePlayers()) {
             updateVisibility(modeledEntity, entity, p);
@@ -43,14 +47,14 @@ public class ModelEngineHook {
                 player.hideEntity(plugin, baseEntity);
             }
             if (modeledEntity != null) {
-                modeledEntity.addPlayer(player);
+                modeledEntity.getBase().setVisibility(player, CancelType.SHOW);
             }
         } else {
             if (baseEntity != null && baseEntity.isValid()) {
                 player.showEntity(plugin, baseEntity);
             }
             if (modeledEntity != null) {
-                modeledEntity.removePlayer(player);
+                modeledEntity.getBase().setVisibility(player, CancelType.HIDE);
             }
         }
     }
