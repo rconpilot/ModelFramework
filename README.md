@@ -58,7 +58,7 @@ Transform any BetterModel model into a fully interactive object — crates, furn
 | Dependency | Version | Required |
 |---|---|---|
 | **Paper** | 1.21.1+ | ✅ Yes |
-| **Java** | 21+ | ✅ Yes |
+| **Java** | 25+ | ✅ Yes |
 | **BetterModel** | 3.3.0+ | ✅ Yes |
 | **Oraxen** | 1.207.0+ | ❌ Optional |
 | **ItemsAdder** | — | ❌ Optional |
