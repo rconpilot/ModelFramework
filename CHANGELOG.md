@@ -2,7 +2,23 @@
 
 All notable changes to ModelFramework are documented here.
 
-## [1.1.0] - 2026-12-05
+## [1.1.1] - 2026-12-14
+
+### Fixed
+- `plugin.yml` now declares every optional integration as a
+  `softdepend` (ItemsAdder, Nexo, ViaVersion, ModelEngine were
+  detected at runtime but never declared), so those plugins are
+  guaranteed to load before ModelFramework checks for them.
+- The `/model` usage line now lists the `list` subcommand, which
+  existed in code but was missing from the usage string.
+
+### Changed
+- README rewritten: fixed broken tables and code fences, corrected
+  the requirements (Java 25+, all optional integrations), matched
+  the configuration example to the shipped `config.yml`, and added
+  installation, quick-start, permissions, and build sections.
+
+## [1.1.0] - 2026-11-07
 
 ### Added
 - Smart Dual-Engine Rendering: ModelEngine and BetterModel are shown
