@@ -12,12 +12,16 @@ depend:
 
 softdepend:
   - Oraxen
+  - ItemsAdder
+  - Nexo
   - PlaceholderAPI
+  - ViaVersion
+  - ModelEngine
 
 commands:
   model:
     description: ModelFramework main command
-    usage: /<command> <reload|gui|give|debug|inspect|remove>
+    usage: /<command> <reload|gui|give|debug|inspect|remove|list>
     permission: modelframework.admin
     aliases:
       - mf
